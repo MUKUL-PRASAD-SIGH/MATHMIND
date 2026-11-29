@@ -35,6 +35,10 @@ from sympy.parsing.sympy_parser import (
 from app.services.verification.normalize import normalize_latex
 
 PARSE_TIMEOUT_S = 2.0
+# One retry after a timeout. The limit includes time queued for a worker, and a call that ran past its limit
+# keeps its worker busy, so under full CPU load (Ollama) a simple step could come back "could not read"
+# (frac-e-005 in the reviewer_v5 run). Parsing is cheap when not starved, so the retry rarely costs anything.
+PARSE_RETRY_TIMEOUT_S = 6.0
 T = TypeVar("T")
 
 _pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="sympy")
@@ -235,7 +239,10 @@ def parse_expression(latex: str) -> sympy.Expr:
         raise UnparseableStep("empty expression")
     _warm_up()
     try:
-        expr = with_timeout(_parse_latex, PARSE_TIMEOUT_S, s)
+        try:
+            expr = with_timeout(_parse_latex, PARSE_TIMEOUT_S, s)
+        except SympyTimeout:
+            expr = with_timeout(_parse_latex, PARSE_RETRY_TIMEOUT_S, s)
     except SympyTimeout as exc:
         raise UnparseableStep("parsing took too long") from exc
     except Exception:

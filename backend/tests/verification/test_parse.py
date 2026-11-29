@@ -92,3 +92,42 @@ def test_round_trip_latex(poly: sympy.Expr) -> None:
     parsed = parse_step(sympy.latex(poly))
     assert isinstance(parsed, sympy.Expr)
     assert sympy.simplify(poly - parsed) == 0
+
+
+# ---- timeout retry (frac-e-005 under full CPU load) ------------------------------------------------
+
+
+def test_a_parse_that_times_out_once_is_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time
+
+    from app.services.verification import parse as p
+
+    real = p._parse_latex
+    calls = {"n": 0}
+
+    def slow_once(s: str) -> object:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            time.sleep(0.3)  # starved worker: longer than the first limit
+        return real(s)
+
+    monkeypatch.setattr(p, "_parse_latex", slow_once)
+    monkeypatch.setattr(p, "PARSE_TIMEOUT_S", 0.05)
+    assert sympy.simplify(p.parse_expression(r"\frac{2}{12}") - sympy.Rational(1, 6)) == 0
+    assert calls["n"] == 2
+
+
+def test_a_parse_that_keeps_timing_out_is_unparseable(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time
+
+    from app.services.verification import parse as p
+
+    def always_slow(s: str) -> object:
+        time.sleep(0.3)
+        return None
+
+    monkeypatch.setattr(p, "_parse_latex", always_slow)
+    monkeypatch.setattr(p, "PARSE_TIMEOUT_S", 0.05)
+    monkeypatch.setattr(p, "PARSE_RETRY_TIMEOUT_S", 0.05)
+    with pytest.raises(p.UnparseableStep, match="took too long"):
+        p.parse_expression("x+1")
