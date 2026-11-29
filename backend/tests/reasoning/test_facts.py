@@ -1,10 +1,10 @@
-"""checker_facts: SymPy-expanded steps around the first error (reviewer_v2) and the sign_change fact (v3)."""
+"""checker_facts: SymPy-expanded steps (reviewer_v2), sign_change (v3) and fraction_rule (v4)."""
 
 import pytest
 
 from app.schemas.review import ErrorType
 from app.services.jobs.stages import ProblemContext, ReviewInput
-from app.services.reasoning.facts import checker_facts, sign_change, sympy_error_type
+from app.services.reasoning.facts import checker_facts, fraction_rule, sign_change, sympy_error_type
 from app.services.reasoning.reviewer import build_input
 from app.services.verification import verify_steps
 
@@ -50,7 +50,7 @@ def test_sign_change_names_the_one_flipped_sign(steps: list[str], variant: str) 
     [
         ["2(x-3)=10", "2x-3=10"],  # bracket not expanded: not a sign error
         ["3x+5=20", "3x=16"],  # arithmetic slip
-        ["\\frac{1}{2}+\\frac{1}{3}", "\\frac{1+1}{2+3}"],  # added denominators
+        ["3^{x+1}=81", "3^{x+1}=3^{3}"],  # wrong power
     ],
 )
 def test_no_sign_change_for_other_errors(steps: list[str]) -> None:
@@ -80,3 +80,34 @@ def test_facts_are_in_the_reviewer_input() -> None:
     problem = ProblemContext("p", "linear_equations", "2(x-3)=10", "x=8")
     data = ReviewInput(problem, steps, verify_steps(steps, problem), "linear_equations")
     assert build_input(data)["checker_facts"] == {"previous_step_expanded": "2 x - 6 = 10"}
+
+
+# ---- fraction_rule (reviewer_v4) ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("steps", "what"),
+    [
+        (["\\frac{1}{2}+\\frac{1}{3}", "\\frac{2}{5}"], "added the numerators and the denominators"),
+        (["\\frac{3}{4}-\\frac{1}{3}", "\\frac{3-1}{4-3}"], "subtracted the numerators and the denominators"),
+        (["\\frac{x}{2}+\\frac{x}{3}=10", "\\frac{2x}{5}=10"], "added the numerators and the denominators"),
+        (["\\frac{5}{6}\\div\\frac{10}{9}", "\\frac{6}{5}\\times\\frac{10}{9}"], "first fraction upside down"),
+    ],
+)
+def test_fraction_rule_names_the_misconception(steps: list[str], what: str) -> None:
+    facts = _facts(steps)
+    assert what in facts["fraction_rule"]
+    assert "sign_change" not in facts
+    assert sympy_error_type(facts) == ErrorType.missing_prerequisite
+
+
+@pytest.mark.parametrize(
+    ("before", "at"),
+    [
+        ("\\frac{1}{2}+\\frac{1}{3}", "\\frac{5}{6}"),  # correct
+        ("\\frac{9}{12}-\\frac{8}{12}", "\\frac{2}{12}"),  # arithmetic slip, not a rule
+        ("2(x-3)=10", "2x-3=10"),  # no fractions at all
+    ],
+)
+def test_no_fraction_rule_otherwise(before: str, at: str) -> None:
+    assert fraction_rule(before, at) is None

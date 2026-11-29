@@ -8,6 +8,10 @@ model sees e.g. ``2x - 6 = 10`` next to the learner's ``2x-3=10``.
 reviewer_v3 adds ``sign_change``: the first wrong step is exactly the step before it with one ``+``/``-`` flipped (or
 the reverse). The 3B model labelled all five sign errors in the 40-item set ``algebraic_transformation``; when this
 fact holds the reviewer sets ``error_type`` to ``sign_error`` itself (see ``sympy_error_type``).
+
+reviewer_v4 adds ``fraction_rule``: the wrong step is what two known fraction misconceptions give (adding numerators
+and denominators separately; turning the wrong fraction upside down when dividing). It maps to
+``missing_prerequisite``, which the model never chose for these in v1-v3.
 """
 
 import re
@@ -83,9 +87,47 @@ def sign_change(before: str, at: str) -> str | None:
     return None
 
 
+_FRAC = r"\\frac\{([^{}]+)\}\{([^{}]+)\}"
+_ADD_SUB = re.compile(_FRAC + r"\s*([+-])\s*" + _FRAC)
+_DIV = re.compile(_FRAC + r"\s*\\div\s*" + _FRAC)
+
+
+def _fraction_variants(latex: str) -> list[tuple[str, str]]:
+    """``latex`` with one fraction misconception applied: (what the learner did, the resulting step)."""
+    out: list[tuple[str, str]] = []
+    for m in _ADD_SUB.finditer(latex):
+        a, b, op, c, d = m.groups()
+        for dop in dict.fromkeys(["+", op]):
+            wrong = f"\\frac{{{a}{op}{c}}}{{{b}{dop}{d}}}"
+            what = f"{'added' if op == '+' else 'subtracted'} the numerators and the denominators separately"
+            out.append((what, latex[: m.start()] + wrong + latex[m.end() :]))
+    for m in _DIV.finditer(latex):
+        a, b, c, d = m.groups()
+        first_flipped = f"\\frac{{{b}}}{{{a}}}\\times\\frac{{{c}}}{{{d}}}"
+        none_flipped = f"\\frac{{{a}}}{{{b}}}\\times\\frac{{{c}}}{{{d}}}"
+        for what, wrong in (
+            ("turned the first fraction upside down instead of the divisor", first_flipped),
+            ("multiplied without turning the divisor upside down", none_flipped),
+        ):
+            out.append((what, latex[: m.start()] + wrong + latex[m.end() :]))
+    return out
+
+
+def fraction_rule(before: str, at: str) -> str | None:
+    """Describe a fraction rule misapplied between ``before`` and ``at``; None if none of the known ones fits."""
+    for what, variant in _fraction_variants(before)[:MAX_SIGN_CANDIDATES]:
+        if _same(variant, at):
+            return f"the learner {what}: {variant}"
+    return None
+
+
 def sympy_error_type(facts: dict[str, str]) -> ErrorType | None:
     """An error type the checker can vouch for; it replaces the model's label."""
-    return ErrorType.sign_error if "sign_change" in facts else None
+    if "fraction_rule" in facts:
+        return ErrorType.missing_prerequisite
+    if "sign_change" in facts:
+        return ErrorType.sign_error
+    return None
 
 
 def checker_facts(steps: list[str], verification: VerificationResult) -> dict[str, str]:
@@ -99,7 +141,11 @@ def checker_facts(steps: list[str], verification: VerificationResult) -> dict[st
     at = _expanded(steps[k - 1])
     if at:
         facts["error_step_expanded"] = at
-    sign = sign_change(steps[k - 2], steps[k - 1])
-    if sign:
-        facts["sign_change"] = sign
+    frac = fraction_rule(steps[k - 2], steps[k - 1])
+    if frac:
+        facts["fraction_rule"] = frac
+    else:
+        sign = sign_change(steps[k - 2], steps[k - 1])
+        if sign:
+            facts["sign_change"] = sign
     return facts

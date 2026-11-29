@@ -28,8 +28,8 @@ from app.services.reasoning.schema import LlmReview
 log = logging.getLogger(__name__)
 
 # v2 adds checker_facts (SymPy-expanded steps around the first error); v3 adds the sign_change fact, which also
-# fixes error_type to sign_error after validation.
-PROMPT_VERSION = "reviewer_v3"
+# fixes error_type to sign_error after validation; v4 adds fraction_rule (-> missing_prerequisite).
+PROMPT_VERSION = "reviewer_v4"
 PROMPTS_DIR = REPO_ROOT / "ai" / "prompts"
 MAX_PRIOR_ERRORS = 3
 MAX_ERROR_FEEDBACK = 600
