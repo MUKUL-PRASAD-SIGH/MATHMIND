@@ -27,6 +27,7 @@ class ItemOutcome:
     overall: str  # SymPy: correct | incorrect | inconclusive
     first_error: int | None  # SymPy first_error_step
     step_verdicts: tuple[str, ...]
+    step_reasons: tuple[str, ...] = ()  # why each verdict; e.g. a parse timeout under CPU load
     llm_error_type: str | None = None
     llm_valid: bool | None = None  # None = LLM not run for this item
     llm_overridden: bool | None = None

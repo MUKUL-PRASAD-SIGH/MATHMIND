@@ -1,0 +1,850 @@
+{
+  "date": "2026-11-29",
+  "label": "qwen2.5-3b",
+  "dataset": "datasets/labelled_solutions",
+  "verifier_version": "sympy-1.14.0/verifier-1",
+  "llm": "qwen2.5:3b",
+  "prompt_version": "reviewer_v5",
+  "llm_note": null,
+  "summary": {
+    "items": 40,
+    "with_error": 22,
+    "first_error_accuracy": 0.9545454545454546,
+    "incorrect_precision": 1.0,
+    "incorrect_recall": 1.0,
+    "false_incorrect_items": [],
+    "steps_wrongly_blamed": 1,
+    "correct_confirmed": 1.0,
+    "inconclusive_rate": 0.0,
+    "step_inconclusive_rate": 0.008130081300813009,
+    "schema_valid_rate": 1.0,
+    "override_rate": 0.0,
+    "error_type_accuracy": 0.7391304347826086,
+    "confusion_matrix": {
+      "algebraic_transformation": {
+        "algebraic_transformation": 7,
+        "arithmetic_slip": 2,
+        "sign_error": 1
+      },
+      "arithmetic_slip": {
+        "arithmetic_slip": 2,
+        "algebraic_transformation": 1
+      },
+      "incomplete": {
+        "none": 1
+      },
+      "missing_prerequisite": {
+        "missing_prerequisite": 4
+      },
+      "sign_error": {
+        "sign_error": 4,
+        "arithmetic_slip": 1
+      }
+    },
+    "per_concept": {
+      "exponents": {
+        "items": 15,
+        "first_error_accuracy": 1.0,
+        "incorrect_precision": 1.0,
+        "inconclusive_rate": 0.0
+      },
+      "factorization": {
+        "items": 15,
+        "first_error_accuracy": 1.0,
+        "incorrect_precision": 1.0,
+        "inconclusive_rate": 0.0
+      },
+      "fractions": {
+        "items": 10,
+        "first_error_accuracy": 0.8,
+        "incorrect_precision": 1.0,
+        "inconclusive_rate": 0.0
+      }
+    }
+  },
+  "image": null,
+  "latency": {
+    "verify": {
+      "n": 40.0,
+      "p50": 0.11911100998986512,
+      "p95": 0.6236703970062081
+    },
+    "llm": {
+      "n": 40.0,
+      "p50": 38.41384571499657,
+      "p95": 84.52026645099977
+    },
+    "ocr": {
+      "n": 0.0,
+      "p50": null,
+      "p95": null
+    }
+  },
+  "ratings": null,
+  "items": [
+    {
+      "id": "exp-c-001",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same, using the rule that when you multiply powers with the same base, you add the exponents. This is why the answer stayed correct.",
+      "llm_hint": "Try simplifying another expression with exponents to see how it works."
+    },
+    {
+      "id": "exp-c-002",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The step from \\(\\frac{x^7}{x^3}\\) to \\(x^{7-3}\\) is correct. You subtracted the exponents as you should.",
+      "llm_hint": "Make sure you're following the rule for dividing powers with the same base: subtract the exponent in the denominator from the exponent in the numerator."
+    },
+    {
+      "id": "exp-c-003",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step kept the same solution. You correctly applied the exponent rule for powers of powers and then multiplied the exponents.",
+      "llm_hint": "Try simplifying another expression with exponents to practice."
+    },
+    {
+      "id": "exp-c-004",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step keeps the same solution. You simplified the numerator and then divided by 4, which is correct.",
+      "llm_hint": "Make sure to simplify inside the fraction before dividing by a number."
+    },
+    {
+      "id": "exp-c-005",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step keeps the same solution. You correctly equated the exponents and solved for x.",
+      "llm_hint": "Try a problem with different bases or exponents next."
+    },
+    {
+      "id": "exp-c-006",
+      "concept_id": "exponents",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same, just simplifying the exponent. The -3 and +5 were added together correctly to get 2.",
+      "llm_hint": "Make sure you understand how exponents work when numbers are multiplied or divided."
+    },
+    {
+      "id": "exp-e-001",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner simplified $2^3 imes 2^4$ to $2^{12}$ instead of keeping it as $2^{7}$. This changed the answer from 128.",
+      "llm_hint": "When simplifying exponents with the same base, add the powers together, not multiply them."
+    },
+    {
+      "id": "exp-e-002",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner tried to simplify $4^7$ instead of continuing with the multiplication. This changed the answer.",
+      "llm_hint": "When simplifying exponents, keep multiplying terms together rather than raising a term to another power."
+    },
+    {
+      "id": "exp-e-003",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, you multiplied x by itself instead of multiplying the exponent 5 by 6. That changed the answer.",
+      "llm_hint": "When simplifying exponents with parentheses, multiply the exponents together and then apply them to the base."
+    },
+    {
+      "id": "exp-e-004",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "arithmetic_slip",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner simplified \\( x^4 \\) instead of \\( x^6 \\). The correct answer should be \\( x^6 \\).",
+      "llm_hint": "Double-check your exponent simplification. Make sure you're applying it correctly."
+    },
+    {
+      "id": "exp-e-005",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "arithmetic_slip",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner divided \\(x^4\\) by 2 instead of keeping it as \\(x^4\\). This changed the answer.",
+      "llm_hint": "When simplifying fractions with exponents, make sure to keep terms in their original form unless dividing by a number."
+    },
+    {
+      "id": "exp-e-006",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 4,
+      "expected_error_type": "arithmetic_slip",
+      "overall": "incorrect",
+      "first_error": 4,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "arithmetic_slip",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 4, the learner calculated 2^7 as 256 instead of the correct value of 128.",
+      "llm_hint": "Make sure you calculate exponents correctly. Double-check your base and exponent."
+    },
+    {
+      "id": "exp-e-007",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "arithmetic_slip",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner multiplied both sides of the equation by 3 instead of just moving it to the other side. This changed the solution from x=2 to x=3.",
+      "llm_hint": "When you move a term with a base number and exponent across an equals sign, you need to keep the exponent but divide the numbers separately."
+    },
+    {
+      "id": "exp-e-008",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "sign_error",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "sign_error",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the exponent -3 was mistakenly used instead of +5. This changed the calculation from what it should have been.",
+      "llm_hint": "Make sure you're using the correct exponent when multiplying powers with base 2."
+    },
+    {
+      "id": "exp-e-009",
+      "concept_id": "exponents",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "sign_error",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "arithmetic_slip",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "-5^2 should be positive because the exponent applies to both the base and the negative sign. It's like -1 5^2, not just 5^-2.",
+      "llm_hint": "Remember that a negative number with an even power is positive. Check your signs!"
+    },
+    {
+      "id": "fact-c-001",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step kept the same expression, just written differently. You correctly factored the quadratic.",
+      "llm_hint": "Try a different quadratic next to practice your skills."
+    },
+    {
+      "id": "fact-c-002",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same expression but in a different form. The checker found no changes.",
+      "llm_hint": "Double-check that each step is equivalent to the previous one and matches the problem."
+    },
+    {
+      "id": "fact-c-003",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same expression, just rearranged. You correctly factored the quadratic.",
+      "llm_hint": "Try a different quadratic next to practice this method."
+    },
+    {
+      "id": "fact-c-004",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step kept the same expression. You correctly factored out the common term '3x' and then used the difference of squares formula for x^2 - 4.",
+      "llm_hint": "Try a different polynomial to practice your factorization skills."
+    },
+    {
+      "id": "fact-c-005",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same expression, just written differently. You used a formula to factorize correctly.",
+      "llm_hint": "Try factoring another quadratic equation with this method next time."
+    },
+    {
+      "id": "fact-c-006",
+      "concept_id": "factorization",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step keeps the same solution. You used the distributive property correctly to factorize the expression.",
+      "llm_hint": "Try factoring a different quadratic equation next."
+    },
+    {
+      "id": "fact-e-001",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "sign_error",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the term (x+3) was used instead of (x-3). This changes the sign and makes the expression incorrect.",
+      "llm_hint": "Check that all signs are correct when expanding brackets. Make sure you use -3 inside the second bracket."
+    },
+    {
+      "id": "fact-e-002",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, you squared the expression (x-3) instead of factoring it. Squaring x-3 gives a different result than factoring.",
+      "llm_hint": "Remember to factor expressions like x^2 - 6x + 9 into (x-a)(x-b)."
+    },
+    {
+      "id": "fact-e-003",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the expression (2x+3)(x+1) was expanded incorrectly. The correct expansion should be 2x^2 + 5x + 3, not what you wrote.",
+      "llm_hint": "When expanding brackets, make sure to multiply every term inside the bracket by each term outside it correctly."
+    },
+    {
+      "id": "fact-e-004",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner expanded the brackets incorrectly. They multiplied 4x by both terms inside the first bracket and also by both terms in the second bracket.",
+      "llm_hint": "When expanding brackets, multiply each term inside the bracket by the number outside it, not by all terms inside the other bracket."
+    },
+    {
+      "id": "fact-e-005",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "algebraic_transformation",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "algebraic_transformation",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner multiplied 3x by (2x+9) instead of (2x+3). This changed the expression from what it should be.",
+      "llm_hint": "Make sure you multiply every term inside the bracket correctly. Double-check your multiplication for (2x+3)."
+    },
+    {
+      "id": "fact-e-006",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "sign_error",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": "sign_error",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the term -x in the previous step was changed to +4x. This flipped a sign and made the equation incorrect.",
+      "llm_hint": "Check that all signs are correct when expanding brackets."
+    },
+    {
+      "id": "fact-e-007",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "sign_error",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "sign_error",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "At the second step, a +2x term was mistakenly used instead of -2x. This changed the result when x=3/7.",
+      "llm_hint": "Check that all signs are correct in your factorized expression."
+    },
+    {
+      "id": "fact-e-008",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "sign_error",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect"
+      ],
+      "llm_error_type": "sign_error",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "-3(x-2) is not the same as -3x-6 because a sign flipped in step 2. The correct term should be +6 instead of -6.",
+      "llm_hint": "Check that all signs are correct when expanding brackets."
+    },
+    {
+      "id": "fact-e-009",
+      "concept_id": "factorization",
+      "expected_correct": false,
+      "expected_first_error": null,
+      "expected_error_type": "incomplete",
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The second step was to factor out the common term '3x', which is correct. The expression inside the brackets, 'x^2 - 4', is then factored further into '(x-2)(x+2)', which is also correct.",
+      "llm_hint": "Make sure you factor all terms correctly and keep track of signs when expanding or combining factors."
+    },
+    {
+      "id": "frac-c-001",
+      "concept_id": "fractions",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept adding the fractions correctly, resulting in \\frac{5}{6} as expected.",
+      "llm_hint": "Make sure you're adding the numerators and denominators together when they have a common denominator."
+    },
+    {
+      "id": "frac-c-002",
+      "concept_id": "fractions",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept the same, just simplified \\frac{9}{12} - \\frac{8}{12} to \\frac{1}{12}. They did it correctly.",
+      "llm_hint": "Make sure you simplify fractions at each step if possible."
+    },
+    {
+      "id": "frac-c-003",
+      "concept_id": "fractions",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "Every step keeps the same solution. You correctly multiplied the fractions in order.",
+      "llm_hint": "Try a problem with mixed numbers or decimals next."
+    },
+    {
+      "id": "frac-c-004",
+      "concept_id": "fractions",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps you took to simplify the fraction are correct. You divided by a fraction by multiplying with its reciprocal, which is what was done in step 2.",
+      "llm_hint": "Make sure your fractions have common denominators before simplifying if needed."
+    },
+    {
+      "id": "frac-c-005",
+      "concept_id": "fractions",
+      "expected_correct": true,
+      "expected_first_error": null,
+      "expected_error_type": null,
+      "overall": "correct",
+      "first_error": null,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": null,
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "The steps kept adding the fractions correctly, resulting in the right answer of \\frac{7}{10}. No errors were found.",
+      "llm_hint": "Keep practicing with different fraction problems to get more comfortable."
+    },
+    {
+      "id": "frac-e-001",
+      "concept_id": "fractions",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "missing_prerequisite",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "missing_prerequisite",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner added the numerators (1 and 1) together and did the same with the denominators (2 and 3), which is not how you add fractions. They should have kept the different parts separate.",
+      "llm_hint": "When adding fractions, keep the numerators and denominators separate instead of combining them all into one fraction."
+    },
+    {
+      "id": "frac-e-002",
+      "concept_id": "fractions",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "missing_prerequisite",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "missing_prerequisite",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner added the numerators and denominators separately instead of finding a common denominator. This changed the answer.",
+      "llm_hint": "To add fractions, you need to find a common denominator first before adding the numerators."
+    },
+    {
+      "id": "frac-e-003",
+      "concept_id": "fractions",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "missing_prerequisite",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported",
+        "supported"
+      ],
+      "llm_error_type": "missing_prerequisite",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner turned the first fraction upside down instead of the divisor. They should have flipped only the divisor (10/9) to make it a multiplication.",
+      "llm_hint": "Remember to flip only the number you're dividing by, not the dividend itself."
+    },
+    {
+      "id": "frac-e-004",
+      "concept_id": "fractions",
+      "expected_correct": false,
+      "expected_first_error": 2,
+      "expected_error_type": "missing_prerequisite",
+      "overall": "incorrect",
+      "first_error": 2,
+      "step_verdicts": [
+        "supported",
+        "incorrect",
+        "supported"
+      ],
+      "llm_error_type": "missing_prerequisite",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 2, the learner subtracted the numerators and denominators separately instead of finding a common denominator. That\u2019s why it's not equal to the previous step.",
+      "llm_hint": "When subtracting fractions, you need to find a common denominator first before subtracting the numerators."
+    },
+    {
+      "id": "frac-e-005",
+      "concept_id": "fractions",
+      "expected_correct": false,
+      "expected_first_error": 3,
+      "expected_error_type": "arithmetic_slip",
+      "overall": "incorrect",
+      "first_error": 4,
+      "step_verdicts": [
+        "supported",
+        "supported",
+        "inconclusive",
+        "incorrect"
+      ],
+      "llm_error_type": "arithmetic_slip",
+      "llm_valid": true,
+      "llm_overridden": false,
+      "llm_explanation": "In step 3, the learner simplified \\(\\frac{2}{12}\\) to \\(\\frac{1}{6}\\). This is incorrect because \\(\\frac{2}{12}\\) simplifies further to \\(\\frac{1}{6}\\), not \\(\\frac{1}{6}\\).",
+      "llm_hint": "Make sure you simplify fractions completely, reducing them to their simplest form."
+    }
+  ],
+  "seconds": 1935.1282543800044
+}

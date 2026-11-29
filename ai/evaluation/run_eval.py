@@ -93,6 +93,7 @@ def run_typed(items: list[dict[str, Any]], reviewer: Any, latency: dict[str, lis
                 overall=v.overall.value,
                 first_error=v.first_error_step,
                 step_verdicts=tuple(s.verdict.value for s in v.steps),
+                step_reasons=tuple(s.reason for s in v.steps),
                 llm_error_type=llm_type,
                 llm_valid=llm_valid,
                 llm_overridden=overridden,
