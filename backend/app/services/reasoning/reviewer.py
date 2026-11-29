@@ -22,12 +22,14 @@ from app.schemas.verification import Overall
 from app.services.jobs.runner import enforce_sympy_authority
 from app.services.jobs.stages import ReviewInput, ReviewUnavailable
 from app.services.reasoning.client import OllamaClient
-from app.services.reasoning.facts import checker_facts
+from app.services.reasoning.facts import checker_facts, sympy_error_type
 from app.services.reasoning.schema import LlmReview
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "reviewer_v2"  # v2 adds checker_facts (SymPy-expanded steps around the first error)
+# v2 adds checker_facts (SymPy-expanded steps around the first error); v3 adds the sign_change fact, which also
+# fixes error_type to sign_error after validation.
+PROMPT_VERSION = "reviewer_v3"
 PROMPTS_DIR = REPO_ROOT / "ai" / "prompts"
 MAX_PRIOR_ERRORS = 3
 MAX_ERROR_FEEDBACK = 600
@@ -49,12 +51,12 @@ def load_prompt(version: str = PROMPT_VERSION) -> str:
         raise ReviewUnavailable(f"Reviewer prompt {version!r} is missing") from exc
 
 
-def build_input(data: ReviewInput) -> dict[str, Any]:
+def build_input(data: ReviewInput, facts: dict[str, str] | None = None) -> dict[str, Any]:
     return {
         "problem": asdict(data.problem) if data.problem else None,
         "steps": data.steps,
         "verification": data.verification.model_dump(mode="json", exclude={"verifier_version"}),
-        "checker_facts": checker_facts(data.steps, data.verification),
+        "checker_facts": checker_facts(data.steps, data.verification) if facts is None else facts,
         "concept": data.concept_id,
         "prerequisites": data.prerequisites,
         "prior_errors": data.prior_errors[-MAX_PRIOR_ERRORS:],
@@ -112,9 +114,10 @@ class Reviewer:
     def review(self, data: ReviewInput) -> ReviewResult:
         if not self.client.health():
             raise ReviewUnavailable("Local AI model is not running")
+        facts = checker_facts(data.steps, data.verification)
         messages = [
             {"role": "system", "content": self.system_prompt},
-            {"role": "user", "content": json.dumps(build_input(data), ensure_ascii=False)},
+            {"role": "user", "content": json.dumps(build_input(data, facts), ensure_ascii=False)},
         ]
         last_error: Exception | None = None
         for attempt in (1, 2):
@@ -133,6 +136,10 @@ class Reviewer:
                     },
                 ]
                 continue
+            checked_type = sympy_error_type(facts)
+            if checked_type and result.error_type != checked_type:
+                log.info("error_type %s replaced by checker fact %s", result.error_type, checked_type)
+                result = result.model_copy(update={"error_type": checked_type})
             return enforce_sympy_authority(result, data.verification)
         raise ReviewUnavailable(f"AI output failed validation twice ({type(last_error).__name__})", invalid_output=True)
 

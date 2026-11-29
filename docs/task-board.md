@@ -40,7 +40,7 @@
 | T5.3 | Review orchestrator + fallback | T3.4, T4.2, T5.2 | review | `feat/M1-wave2` → `feat/M1-integration` |
 | T6.5 | Learner endpoints | T6.3, T6.4 | review | `feat/M1-wave2` → `feat/M1-integration` |
 | T7.3 | E2E Playwright (with M2) | T5.4 | review (22 mock specs on laptop/tablet/phone + 3 real-backend specs) | `feat/M1-integration` |
-| T7.5 | R2/R3 evidence (with M4) | T7.2, T7.3 | todo (both prerequisites in review) | |
+| T7.5 | R2/R3 evidence (with M4) | T7.2, T7.3 | review (R2-A…D and R3-2 pass against docker compose; R3-1 with mock OCR only, real pix2tex run still to do) | [docs/evidence](evidence/README.md), PR #5 |
 | T7.7 | Security & privacy checks | T2.3 | review (backend + frontend halves; `npm audit --omit=dev` clean) | PR #2, `feat/M1-integration` |
 | T8.1 | docker-compose | T5.3 | review (`compose up` + `--profile ai` verified on Docker Desktop) | `feat/M1-integration` |
 | T8.4 | Demo script + recording | T7.5 | in-progress (automated dry run #1 done, 6 findings in `11-demo-script.md` §0; human dry run #2 + recording to do) | `feat/M1-integration` |

@@ -286,3 +286,20 @@ def test_client_rejects_malformed_envelope() -> None:
 
     with pytest.raises(ReviewUnavailable):
         _ollama(handler).chat([])
+
+
+# ---- checker-vouched error type (reviewer_v3) -------------------------------------------------------
+
+
+def test_sign_change_fact_replaces_the_model_error_type() -> None:
+    steps = ["x+5=12", "x=12+5", "x=17"]
+    data = ReviewInput(None, steps, verify_steps(steps, None), "linear_equations")
+    rv, client = reviewer(j(error_type="algebraic_transformation", explanation="Step 2 moved the 5 wrongly."))
+    out = rv.review(data)
+    assert out.error_type == "sign_error"
+    assert "sign_change" in json.loads(client.calls[0][1]["content"])["checker_facts"]
+
+
+def test_model_error_type_kept_without_a_checker_fact() -> None:
+    rv, _ = reviewer(j(error_type="algebraic_transformation"))
+    assert rv.review(DATA).error_type == "algebraic_transformation"
