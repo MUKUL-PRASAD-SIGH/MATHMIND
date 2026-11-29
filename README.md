@@ -141,7 +141,7 @@ Measured 2026-11-28 on one laptop (Intel Core Ultra 5 125U, 15.4 GB RAM, Windows
 | Correct work wrongly marked `incorrect` | **none** | same |
 | Correct solutions fully confirmed / inconclusive items | 93.3 % / 2.5 % | same |
 | LLM output valid against the schema (after one retry) | 100 % (40 items, qwen2.5:3b) | [LLM report](ai/evaluation/reports/2026-11-28-qwen2.5-3b.md) |
-| LLM error-type accuracy | 52 % with both `reviewer_v1` and `reviewer_v2` (sign errors get labelled `algebraic_transformation`): the weak spot, see [limitations](#known-limitations) | same, [v2 report](ai/evaluation/reports/2026-11-28-qwen2.5-3b-reviewer_v2.md) |
+| LLM error-type accuracy | 64 % with `reviewer_v3` (52 % with v1 and v2): a SymPy sign check now sets `sign_error`; missing-prerequisite errors are still never recognised. The weak spot, see [limitations](#known-limitations) | same, [v3 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v3.md) |
 | Verify stage latency | p50 ≈ 0.1 s | [performance.md](ai/benchmarks/performance.md) |
 | AI explanation latency (qwen2.5:3b, CPU) | p50 37–40 s, p95 64–97 s; first call after start 1–2 min | same |
 | Cost per evaluation | ₹0 / $0 incremental (everything local) | same |
@@ -273,7 +273,8 @@ Each member has a personal guide in [docs/team/](docs/team/) written so it can b
 - Generic symbolic equivalence cannot validate every transformation. Unsupported cases return `inconclusive`.
 - Local models can produce plausible but wrong explanations. Our own evidence shows it: on
   [R2-D](docs/evidence/R2-D/notes.md) the 3B model called a wrong factorisation correct while SymPy marked it
-  incorrect. Verdicts always come from SymPy; `reviewer_v2` passes SymPy-expanded steps to the model to reduce this.
+  incorrect. Verdicts always come from SymPy; since `reviewer_v2` the model also gets SymPy-expanded steps, and `reviewer_v3`
+  sets `sign_error` itself when one flipped sign explains the mistake.
 - AI explanations take 20–120 s on a CPU-only laptop; a classroom would need a GPU or a smaller model.
 - Handwriting recognition (pix2tex) has not been measured on real handwriting yet.
 - Mastery is an **estimate** (`M_new = 0.7·M_old + 0.3·S`), not a validated learning-science model.
