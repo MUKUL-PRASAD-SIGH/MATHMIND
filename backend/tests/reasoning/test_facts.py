@@ -24,24 +24,24 @@ def test_wrong_factorisation_gives_the_expanded_error_step() -> None:
     facts = _facts(["x^2-5x+6=0", "(x-2)(x+3)=0", "x=2,x=-3"])
     assert facts["error_step_expanded"] == "x^{2} + x - 6 = 0"
     # (x-2)(x-3)=0 would have followed: the wrong factor pair differs by one sign
-    assert "(x-2)(x-3)=0" in facts["sign_change"]
+    assert "has +3 where -3 would" in facts["sign_change"]
 
 
-# ---- sign_change (reviewer_v3) ------------------------------------------------------------------------
+# ---- sign_change (reviewer_v3; names the flipped term since v5) -------------------------------------------
 
 
 @pytest.mark.parametrize(
-    ("steps", "variant"),
+    ("steps", "flip"),
     [
-        (["x+5=12", "x=12+5"], "x-5=12"),  # moved a term without changing its sign
-        (["x^{2}+x-12", "x^{2}+3x-4x-12"], "x^{2}-x-12"),  # split +x into -x
-        (["-3x-6", "-3(x-2)"], "-3x+6"),  # sign inside the bracket after taking out -3
-        (["2^{-3}\\cdot 2^{5}", "2^{8}"], "2^{3}\\cdot 2^{5}"),  # negative exponent ignored
+        (["x+5=12", "x=12+5"], "-5 in place of +5"),  # moved a term without changing its sign
+        (["x^{2}+x-12", "x^{2}+3x-4x-12"], "-x in place of +x"),  # split +x into -x
+        (["-3x-6", "-3(x-2)"], "+6 in place of -6"),  # sign inside the bracket after taking out -3
+        (["2^{-3}\\cdot 2^{5}", "2^{8}"], "3 in place of -3"),  # negative exponent ignored
     ],
 )
-def test_sign_change_names_the_one_flipped_sign(steps: list[str], variant: str) -> None:
+def test_sign_change_names_the_one_flipped_sign(steps: list[str], flip: str) -> None:
     facts = _facts(steps)
-    assert variant in facts["sign_change"]
+    assert flip in facts["sign_change"]
     assert sympy_error_type(facts) == ErrorType.sign_error
 
 

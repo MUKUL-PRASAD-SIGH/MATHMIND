@@ -50,16 +50,35 @@ def _squash(latex: str) -> str:
     return re.sub(r"\\left|\\right|\\cdot|[\s{}]", "", latex)
 
 
-def _sign_variants(latex: str) -> list[str]:
-    """``latex`` with exactly one sign flipped: binary ``+`` <-> ``-``, or a unary ``-`` removed."""
-    out: list[str] = []
+def _term_end(latex: str, i: int) -> int:
+    """End of the term whose sign is at ``i``: the next top-level ``+``/``-``/``=`` or the closing bracket."""
+    depth = 0
+    for j in range(i + 1, len(latex)):
+        ch = latex[j]
+        if ch in "({[":
+            depth += 1
+        elif ch in ")}]":
+            if depth == 0:
+                return j
+            depth -= 1
+        elif ch in "+-=" and depth == 0:
+            return j
+    return len(latex)
+
+
+def _sign_variants(latex: str) -> list[tuple[str, str, str]]:
+    """``latex`` with exactly one sign flipped (binary ``+`` <-> ``-``, or a unary ``-`` removed), as
+    (new step, the term as written, the term after the flip)."""
+    out: list[tuple[str, str, str]] = []
     for i, ch in enumerate(latex):
         if ch not in "+-":
             continue
+        term = latex[i : _term_end(latex, i)]
         if ch == "-" and (i == 0 or latex[i - 1] in "({[=^,"):
-            out.append(latex[:i] + latex[i + 1 :])
+            out.append((latex[:i] + latex[i + 1 :], term, term[1:]))
         else:
-            out.append(latex[:i] + ("-" if ch == "+" else "+") + latex[i + 1 :])
+            flipped = ("-" if ch == "+" else "+") + term[1:]
+            out.append((latex[:i] + flipped + latex[i + len(term) :], term, flipped))
     return out
 
 
@@ -76,14 +95,14 @@ def sign_change(before: str, at: str) -> str | None:
     """Describe one flipped sign that makes ``at`` follow from ``before`` (either direction); None if none does."""
     variants = _sign_variants(before)
     if len(variants) <= MAX_SIGN_CANDIDATES:
-        for variant in variants:
+        for variant, old, new in variants:
             if _same(variant, at):
-                return f"the previous step with one sign changed, {variant}, is equivalent to the wrong step"
+                return f"a sign flipped: the previous step with {new} in place of {old} is equal to the wrong step"
     variants = _sign_variants(at)
     if len(variants) <= MAX_SIGN_CANDIDATES:
-        for variant in variants:
+        for variant, old, new in variants:
             if _same(before, variant):
-                return f"the wrong step with one sign changed, {variant}, would follow from the previous step"
+                return f"a sign flipped: the wrong step has {old} where {new} would make it follow from the step before"
     return None
 
 
