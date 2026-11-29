@@ -141,7 +141,7 @@ Measured 2026-11-28 on one laptop (Intel Core Ultra 5 125U, 15.4 GB RAM, Windows
 | Correct work wrongly marked `incorrect` | **none** | same |
 | Correct solutions fully confirmed / inconclusive items | 93.3 % / 2.5 % | same |
 | LLM output valid against the schema (after one retry) | 100 % (40 items, qwen2.5:3b) | [LLM report](ai/evaluation/reports/2026-11-28-qwen2.5-3b.md) |
-| LLM error-type accuracy | 64 % with `reviewer_v3` (52 % with v1 and v2): a SymPy sign check now sets `sign_error`; missing-prerequisite errors are still never recognised. The weak spot, see [limitations](#known-limitations) | same, [v3 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v3.md) |
+| LLM error-type accuracy | 64–65 % with `reviewer_v3` over 2 runs (52 % with v1 and v2): a SymPy sign check now sets `sign_error`; missing-prerequisite errors are still never recognised, and explanation text is often wrong even when the label is right. The weak spot, see [limitations](#known-limitations) | same, [v3 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v3.md) |
 | Verify stage latency | p50 ≈ 0.1 s | [performance.md](ai/benchmarks/performance.md) |
 | AI explanation latency (qwen2.5:3b, CPU) | p50 37–40 s, p95 64–97 s; first call after start 1–2 min | same |
 | Cost per evaluation | ₹0 / $0 incremental (everything local) | same |
