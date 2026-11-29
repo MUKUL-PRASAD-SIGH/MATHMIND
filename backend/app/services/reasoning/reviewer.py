@@ -91,6 +91,10 @@ def parse_output(raw: str, data: ReviewInput) -> ReviewResult:
     if _reveals_answer(review.hint, expected):
         raise ValueError("hint reveals the final answer; give a hint without it")
     result = review.to_review()
+    # The model agreeing a step is wrong but naming no error type is an incomplete reply (seen in the v4 run).
+    # A reply that disagrees on the status is not retried: SymPy overrides it in enforce_sympy_authority.
+    if result.status == Overall.incorrect == data.verification.overall and result.error_type is None:
+        raise ValueError("error_type: required when status is incorrect")
     if data.verification.overall == Overall.inconclusive and "could not" not in result.explanation.lower():
         explanation = f"{INCONCLUSIVE_NOTE} {result.explanation}"[:600]
         result = result.model_copy(update={"explanation": explanation})

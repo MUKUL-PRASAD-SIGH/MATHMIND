@@ -303,3 +303,9 @@ def test_sign_change_fact_replaces_the_model_error_type() -> None:
 def test_model_error_type_kept_without_a_checker_fact() -> None:
     rv, _ = reviewer(j(error_type="algebraic_transformation"))
     assert rv.review(DATA).error_type == "algebraic_transformation"
+
+
+def test_missing_error_type_on_a_wrong_step_is_retried() -> None:
+    rv, client = reviewer(j(error_type=None), j())
+    assert rv.review(DATA).error_type == "algebraic_transformation"
+    assert "error_type" in client.calls[1][-1]["content"]
