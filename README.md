@@ -141,7 +141,7 @@ Measured 2026-11-28 on one laptop (Intel Core Ultra 5 125U, 15.4 GB RAM, Windows
 | Correct work wrongly marked `incorrect` | **none** | same |
 | Correct solutions fully confirmed / inconclusive items | 93.3 % / 2.5 % | same |
 | LLM output valid against the schema (after one retry) | 100 % (40 items, qwen2.5:3b) | [LLM report](ai/evaluation/reports/2026-11-28-qwen2.5-3b.md) |
-| LLM error-type accuracy | 64–65 % with `reviewer_v3` over 2 runs (52 % with v1 and v2): a SymPy sign check now sets `sign_error`; missing-prerequisite errors are still never recognised, and explanation text is often wrong even when the label is right. The weak spot, see [limitations](#known-limitations) | same, [v3 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v3.md) |
+| LLM error-type accuracy | 74 % with `reviewer_v4` (v3 64–65 %, v1/v2 52 %): SymPy checks now set `sign_error` and `missing_prerequisite` (fraction misconceptions) when they can prove them; explanation text for sign errors is still often wrong. The weak spot, see [limitations](#known-limitations) | same, [v4 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v4.md) |
 | Verify stage latency | p50 ≈ 0.1 s | [performance.md](ai/benchmarks/performance.md) |
 | AI explanation latency (qwen2.5:3b, CPU) | p50 37–40 s, p95 64–97 s; first call after start 1–2 min | same |
 | Cost per evaluation | ₹0 / $0 incremental (everything local) | same |
@@ -273,8 +273,8 @@ Each member has a personal guide in [docs/team/](docs/team/) written so it can b
 - Generic symbolic equivalence cannot validate every transformation. Unsupported cases return `inconclusive`.
 - Local models can produce plausible but wrong explanations. Our own evidence shows it: on
   [R2-D](docs/evidence/R2-D/notes.md) the 3B model called a wrong factorisation correct while SymPy marked it
-  incorrect. Verdicts always come from SymPy; since `reviewer_v2` the model also gets SymPy-expanded steps, and `reviewer_v3`
-  sets `sign_error` itself when one flipped sign explains the mistake.
+  incorrect. Verdicts always come from SymPy; since `reviewer_v2` the model also gets SymPy-expanded steps, and since `reviewer_v3`/`v4`
+  the error type is set by SymPy when one flipped sign or a known fraction misconception explains the mistake.
 - AI explanations take 20–120 s on a CPU-only laptop; a classroom would need a GPU or a smaller model.
 - Handwriting recognition (pix2tex) has not been measured on real handwriting yet.
 - Mastery is an **estimate** (`M_new = 0.7·M_old + 0.3·S`), not a validated learning-science model.

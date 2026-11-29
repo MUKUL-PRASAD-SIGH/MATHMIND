@@ -12,7 +12,7 @@ _Draft by M1 (2026-11-28); M4 finalises in T8.3._
 - **How outputs were verified:** pytest / Vitest / Playwright suites in CI, axe accessibility checks, the labelled
   evaluation (120 items), screenshots inspected by a person, and AI explanations read against the maths. Each row below
   lists what the check found and what changed.
-- **Runtime AI in the product:** Ollama + `qwen2.5:3b` (local explanations, prompt `reviewer_v3`) and pix2tex (local
+- **Runtime AI in the product:** Ollama + `qwen2.5:3b` (local explanations, prompt `reviewer_v4`) and pix2tex (local
   OCR, optional install). No paid APIs. SymPy is the correctness authority; model output is schema-validated and never
   executed.
 
@@ -34,6 +34,7 @@ _Draft by M1 (2026-11-28); M4 finalises in T8.3._
 | 2026-11-28 | M1 / M3 | T5.2 | AI coding assistant | `reviewer_v2` prompt + `checker_facts` (SymPy-expanded steps) and unit tests | 5 unit tests; live check on R2-B / R2-D; 40-item re-evaluation | R2-B explanation correct 2/2 (was wrong); R2-D vague but no longer wrong. 40-item re-run: error-type accuracy unchanged (52.2 %, no label changed), so the claim is limited to explanation text. v1 kept for reproducibility. Needs M3 review |
 | 2026-11-28 | M1 | T8.2 | AI coding assistant | README status / measured results / quick start, risks update | Every number checked against the linked report; relative links checked by script | Removed planning-only wording; device claims limited to what was tested |
 | 2026-11-29 | M1 / M3 | T5.2 | AI coding assistant | `reviewer_v3`: SymPy `sign_change` fact + `error_type` set to `sign_error` when it holds; 10 new unit tests | Offline on all 120 items (fires on 16/18 sign errors, 6 other-labelled items); 40-item re-evaluation, 2 runs | Error-type accuracy 52.2 % → 63.6 % / 65.2 %; explanation text often still wrong (spot check run 2); one new mislabel (`fact-e-001`). Found label inconsistency `fact-e-007` vs `quad-e-002` for M4. Needs M3 review |
+| 2026-11-29 | M1 / M3 | T5.2 | AI coding assistant | `reviewer_v4`: SymPy `fraction_rule` fact (two fraction misconceptions) → `missing_prerequisite`; 7 new unit tests | Offline on all 120 items (fires on 6/6 `missing_prerequisite`, nothing else); 40-item re-evaluation; explanations of the 4 fraction items read | Error-type accuracy 65.2 % → 73.9 %; 3/4 fraction explanations correct. Two unrelated items lost their label (model variance). Needs M3 review |
 | | | | | | | |
 
 ### Categories to cover (from spec §14.5)
