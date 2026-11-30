@@ -141,7 +141,7 @@ Measured 2026-11-28 on one laptop (Intel Core Ultra 5 125U, 15.4 GB RAM, Windows
 | Correct work wrongly marked `incorrect` | **none** | same |
 | Correct solutions fully confirmed / inconclusive items | 93.3 % / 2.5 % | same |
 | LLM output valid against the schema (after one retry) | 100 % (40 items, qwen2.5:3b) | [LLM report](ai/evaluation/reports/2026-11-28-qwen2.5-3b.md) |
-| LLM error-type accuracy | 74 % with `reviewer_v4` (v3 64–65 %, v1/v2 52 %): SymPy checks now set `sign_error` and `missing_prerequisite` (fraction misconceptions) when they can prove them; explanation text for sign errors is still often wrong. The weak spot, see [limitations](#known-limitations) | same, [v4 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v4.md) |
+| LLM error-type accuracy | 73–74 % with `reviewer_v5` over 2 runs (v4 74 %, v3 64–65 %, v1/v2 52 %): SymPy checks set `sign_error` and `missing_prerequisite` (fraction misconceptions) when they can prove them; explanation text for sign errors is still often wrong. The weak spot, see [limitations](#known-limitations) | same, [v5 report](ai/evaluation/reports/2026-11-29-qwen2.5-3b-reviewer_v5-run2.md), [all results](docs/10-evaluation-plan.md#6-results-filled-in-t72--t82) |
 | Verify stage latency | p50 ≈ 0.1 s | [performance.md](ai/benchmarks/performance.md) |
 | AI explanation latency (qwen2.5:3b, CPU) | p50 37–40 s, p95 64–97 s; first call after start 1–2 min | same |
 | Cost per evaluation | ₹0 / $0 incremental (everything local) | same |
