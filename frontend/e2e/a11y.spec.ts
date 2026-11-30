@@ -12,6 +12,8 @@ async function serious(page: Page) {
 test('notebook list, notebook, review panel and progress page: no serious axe violations', async ({
   page,
 }) => {
+  // Four full axe scans plus a review: ~18 s alone, over the 30 s default when every spec runs in parallel.
+  test.setTimeout(90_000)
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'MathMind' })).toBeVisible()
   expect(await serious(page)).toEqual([])

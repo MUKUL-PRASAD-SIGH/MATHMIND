@@ -177,13 +177,13 @@ docker compose exec ollama ollama pull qwen2.5:3b
 
 Ports come from `.env` (`WEB_HOST_PORT`, `BACKEND_HOST_PORT`) and are bound to 127.0.0.1. The first AI review after a
 start loads the model (1–2 min on CPU). For handwriting OCR build the backend with `--build-arg WITH_ML=true`
-(adds pix2tex and CPU torch, several GB). `scripts/dev.sh` / `scripts/dev.ps1` start the setup below.
+(adds pix2tex and CPU torch, several GB). Tablet access, HTTPS hosting and troubleshooting: [docs/12-deployment.md](docs/12-deployment.md). `scripts/dev.sh` / `scripts/dev.ps1` start the setup below.
 
 ### Run locally (without Docker)
 
 ```bash
 # 1. Clone
-git clone <repo-url> MathMind && cd MathMind
+git clone https://github.com/MUKUL-PRASAD-SIGH/MATHMIND.git MathMind && cd MathMind
 cp .env.example .env
 
 # 2. Backend
@@ -230,6 +230,7 @@ python ai/evaluation/run_eval.py --dataset datasets/labelled_solutions   # evalu
 | [docs/09-ai-disclosure-log.md](docs/09-ai-disclosure-log.md) | Log AI-assisted contributions (hackathon A4) |
 | [docs/10-evaluation-plan.md](docs/10-evaluation-plan.md) | Metrics, dataset, R2/R3 evidence |
 | [docs/11-demo-script.md](docs/11-demo-script.md) | Demo run sheet and fallbacks (draft) |
+| [docs/12-deployment.md](docs/12-deployment.md) | Deploy: Docker, tablet on Wi-Fi, server with HTTPS, troubleshooting |
 | [docs/task-board.md](docs/task-board.md) | Live status of every task |
 | [docs/team/](docs/team/) | **Personal guide per team member — feed yours to your AI agent** |
 | [AGENTS.md](AGENTS.md) | Rules every AI coding agent must follow here |
